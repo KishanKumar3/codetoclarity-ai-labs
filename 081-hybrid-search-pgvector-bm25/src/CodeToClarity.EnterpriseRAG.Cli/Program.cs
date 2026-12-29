@@ -54,13 +54,13 @@ static async Task RunEvaluationBenchmarkAsync(ICodeToClarityHybridSearchService 
 {
     var benchmarks = new (string Archetype, string Query, string ExpectedKey)[]
     {
-        ("Conceptual Synonym", "prevent connection pool exhaustion in async workers", "doc-412"),
-        ("Conceptual Synonym", "how to add adaptive resilience and retry circuit breakers", "doc-cb"),
-        ("Exact Error Code", "NpgsqlException 28P01 password authentication failed", "doc-28p01"),
-        ("Exact Error Code", "why does C# fail with CS1061 on method call", "doc-804"),
-        ("Exact Error Code", "container killed Exit Code 137", "doc-137"),
+        ("Conceptual Synonym", "mitigate async worker idle socket exhaustion", "doc-412"),
+        ("Conceptual Synonym", "resilience throttling strategies against failing services", "doc-cb"),
+        ("Exact Error Code", "28P01 handshake error", "doc-28p01"),
+        ("Exact Error Code", "CS1061 resolution error", "doc-804"),
+        ("Exact Error Code", "Exit Code 137 crash", "doc-137"),
         ("Mixed Developer Syntax", "Fix EF Core CS1061 query filter timeout", "doc-109"),
-        ("Mixed Developer Syntax", "Fixing EF Core 9 SqlNullValueException in background worker", "doc-sqlnull")
+        ("Mixed Developer Syntax", "EF Core 9 SqlNullValueException worker", "doc-sqlnull")
     };
 
     // Warm up connection pool and query plans

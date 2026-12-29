@@ -15,11 +15,28 @@ sparse_candidates AS (
     SELECT
         id,
         ROW_NUMBER() OVER (
-            ORDER BY ts_rank_cd(tsv_content, websearch_to_tsquery('english', $2)) DESC
+            ORDER BY ts_rank_cd(
+                tsv_content,
+                CASE
+                    WHEN plainto_tsquery('english', $2)::text = '' THEN ''::tsquery
+                    ELSE replace(plainto_tsquery('english', $2)::text, ' & ', ' | ')::tsquery
+                END
+            ) DESC
         ) AS rank_sparse
     FROM codetoclarity_document_chunks
-    WHERE tsv_content @@ websearch_to_tsquery('english', $2)
-    ORDER BY ts_rank_cd(tsv_content, websearch_to_tsquery('english', $2)) DESC
+    WHERE tsv_content @@ (
+        CASE
+            WHEN plainto_tsquery('english', $2)::text = '' THEN ''::tsquery
+            ELSE replace(plainto_tsquery('english', $2)::text, ' & ', ' | ')::tsquery
+        END
+    )
+    ORDER BY ts_rank_cd(
+        tsv_content,
+        CASE
+            WHEN plainto_tsquery('english', $2)::text = '' THEN ''::tsquery
+            ELSE replace(plainto_tsquery('english', $2)::text, ' & ', ' | ')::tsquery
+        END
+    ) DESC
     LIMIT $3
 ),
 fused_rankings AS (

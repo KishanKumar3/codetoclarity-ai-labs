@@ -48,11 +48,28 @@ public sealed class CodeToClarityHybridSearchService : ICodeToClarityHybridSearc
             SELECT
                 id,
                 ROW_NUMBER() OVER (
-                    ORDER BY ts_rank_cd(tsv_content, websearch_to_tsquery('english', $2)) DESC
+                    ORDER BY ts_rank_cd(
+                        tsv_content,
+                        CASE
+                            WHEN plainto_tsquery('english', $2)::text = '' THEN ''::tsquery
+                            ELSE replace(plainto_tsquery('english', $2)::text, ' & ', ' | ')::tsquery
+                        END
+                    ) DESC
                 ) AS rank_sparse
             FROM codetoclarity_document_chunks
-            WHERE tsv_content @@ websearch_to_tsquery('english', $2)
-            ORDER BY ts_rank_cd(tsv_content, websearch_to_tsquery('english', $2)) DESC
+            WHERE tsv_content @@ (
+                CASE
+                    WHEN plainto_tsquery('english', $2)::text = '' THEN ''::tsquery
+                    ELSE replace(plainto_tsquery('english', $2)::text, ' & ', ' | ')::tsquery
+                END
+            )
+            ORDER BY ts_rank_cd(
+                tsv_content,
+                CASE
+                    WHEN plainto_tsquery('english', $2)::text = '' THEN ''::tsquery
+                    ELSE replace(plainto_tsquery('english', $2)::text, ' & ', ' | ')::tsquery
+                END
+            ) DESC
             LIMIT $3
         ),
         fused_rankings AS (
@@ -102,13 +119,30 @@ public sealed class CodeToClarityHybridSearchService : ICodeToClarityHybridSearc
             title,
             content,
             metadata,
-            ts_rank_cd(tsv_content, websearch_to_tsquery('english', $1))::double precision AS score,
+            ts_rank_cd(
+                tsv_content,
+                CASE
+                    WHEN plainto_tsquery('english', $1)::text = '' THEN ''::tsquery
+                    ELSE replace(plainto_tsquery('english', $1)::text, ' & ', ' | ')::tsquery
+                END
+            )::double precision AS score,
             NULL::integer AS rank_dense,
             ROW_NUMBER() OVER (
-                ORDER BY ts_rank_cd(tsv_content, websearch_to_tsquery('english', $1)) DESC
+                ORDER BY ts_rank_cd(
+                    tsv_content,
+                    CASE
+                        WHEN plainto_tsquery('english', $1)::text = '' THEN ''::tsquery
+                        ELSE replace(plainto_tsquery('english', $1)::text, ' & ', ' | ')::tsquery
+                    END
+                ) DESC
             )::integer AS rank_sparse
         FROM codetoclarity_document_chunks
-        WHERE tsv_content @@ websearch_to_tsquery('english', $1)
+        WHERE tsv_content @@ (
+            CASE
+                WHEN plainto_tsquery('english', $1)::text = '' THEN ''::tsquery
+                ELSE replace(plainto_tsquery('english', $1)::text, ' & ', ' | ')::tsquery
+            END
+        )
         ORDER BY score DESC
         LIMIT $2;
         """;
