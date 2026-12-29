@@ -24,7 +24,7 @@ public static class TechnicalCorpusSeeder
         new(
             "doc-412",
             "Understanding Database Connection Starvation and PgBouncer",
-            "Diagnosing PostgreSQL socket depletion, async connection pool queue buildup, and transaction pooling starvation under sustained concurrency.",
+            "Diagnosing PostgreSQL socket depletion, async queue buildup, and transaction wait bottlenecks under sustained concurrency.",
             "Databases"),
         new(
             "doc-650",
@@ -54,7 +54,7 @@ public static class TechnicalCorpusSeeder
         new(
             "doc-cb",
             "Adaptive Circuit Breaker Patterns for Downstream APIs",
-            "Implementing sliding-window resilience, Polly circuit breakers, and fallback throttling strategies against failing dependencies.",
+            "Implementing sliding-window breakers, Polly retry policies, and fallback strategies against failing dependencies.",
             "DesignPatterns"),
         new(
             "doc-span",
@@ -147,12 +147,12 @@ public static class TechnicalCorpusSeeder
 
         string[] templates =
         [
-            "Tuning Npgsql connection pooling and PostgreSQL vacuum maintenance partition #{0}",
-            "Scaling Kubernetes deployment pod memory limits and readiness probes module #{0}",
+            "Tuning PostgreSQL vacuum maintenance and autovacuum thresholds partition #{0}",
+            "Scaling Kubernetes deployment replica sets and readiness probes module #{0}",
             "Optimizing EF Core LINQ query compilation and DbContext tracking guide #{0}",
             "Designing HNSW vector indexes and GIN inverted indexes in PostgreSQL unit #{0}",
-            "Reducing GC allocations in .NET Span parsing and socket loops chapter #{0}",
-            "Resilient circuit breaker policies and outbox event delivery spec #{0}"
+            "Reducing GC allocations in .NET Span slicing and memory loops chapter #{0}",
+            "Observing OpenTelemetry spans and structured log pipelines spec #{0}"
         ];
 
         for (int i = 0; i < backgroundDocsCount; i++)
