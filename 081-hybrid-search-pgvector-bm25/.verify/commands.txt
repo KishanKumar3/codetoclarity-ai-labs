@@ -1,0 +1,5 @@
+pg-up|docker compose up -d --wait|docker compose up -d --wait
+build|dotnet build -c Release --nologo|dotnet build -c Release --nologo
+tests|dotnet test -c Release --no-build --nologo|dotnet test -c Release --no-build --nologo
+explain|dotnet run --project src/CodeToClarity.EnterpriseRAG.Cli -c Release --no-build -- --explain|dotnet run --project src/CodeToClarity.EnterpriseRAG.Cli -c Release --no-build -- --explain
+hybrid-eval|dotnet run --project src/CodeToClarity.EnterpriseRAG.Cli -c Release --no-build -- --eval|dotnet run --project src/CodeToClarity.EnterpriseRAG.Cli -c Release --no-build -- --eval
