@@ -274,8 +274,6 @@ public sealed class CodeToClarityHybridSearchService : ICodeToClarityHybridSearc
     private static NpgsqlParameter CreateVectorParameter(float[] embedding) =>
         new()
         {
-            NpgsqlDbType = NpgsqlDbType.Unknown,
-            DataTypeName = "vector",
             Value = new Vector(embedding)
         };
 

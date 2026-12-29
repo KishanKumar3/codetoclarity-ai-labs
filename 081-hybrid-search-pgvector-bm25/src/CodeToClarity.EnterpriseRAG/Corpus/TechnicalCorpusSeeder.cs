@@ -120,7 +120,8 @@ public static class TechnicalCorpusSeeder
         var pTitle = insertCmd.Parameters.Add(new NpgsqlParameter { NpgsqlDbType = NpgsqlDbType.Text });
         var pContent = insertCmd.Parameters.Add(new NpgsqlParameter { NpgsqlDbType = NpgsqlDbType.Text });
         var pMeta = insertCmd.Parameters.Add(new NpgsqlParameter { NpgsqlDbType = NpgsqlDbType.Text });
-        var pVec = insertCmd.Parameters.Add(new NpgsqlParameter { NpgsqlDbType = NpgsqlDbType.Unknown, DataTypeName = "vector" });
+        var pVec = new NpgsqlParameter<Vector>();
+        insertCmd.Parameters.Add(pVec);
 
         foreach (SeedArticleChunk chunk in chunks)
         {
@@ -129,7 +130,7 @@ public static class TechnicalCorpusSeeder
             pTitle.Value = chunk.Title;
             pContent.Value = chunk.Content;
             pMeta.Value = JsonSerializer.Serialize(new { chunk.Key, chunk.Category });
-            pVec.Value = new Vector(embedding);
+            pVec.TypedValue = new Vector(embedding);
             await insertCmd.ExecuteNonQueryAsync(cancellationToken);
         }
 
