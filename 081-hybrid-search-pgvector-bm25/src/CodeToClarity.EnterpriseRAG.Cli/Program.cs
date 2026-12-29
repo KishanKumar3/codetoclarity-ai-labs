@@ -54,7 +54,7 @@ static async Task RunEvaluationBenchmarkAsync(ICodeToClarityHybridSearchService 
 {
     var benchmarks = new (string Archetype, string Query, string ExpectedKey)[]
     {
-        ("Conceptual Synonym", "pool exhaustion", "doc-412"),
+        ("Conceptual Synonym", "idle exhaustion", "doc-412"),
         ("Conceptual Synonym", "resilience throttling", "doc-cb"),
         ("Exact Error Code", "28P01", "doc-28p01"),
         ("Exact Error Code", "CS1061", "doc-804"),
