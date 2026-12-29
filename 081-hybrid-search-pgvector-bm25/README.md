@@ -6,7 +6,7 @@ Runnable PostgreSQL 17 (`pgvector` + `GIN tsvector`) and ASP.NET Core 9 (`Npgsql
 
 | Article Section | Implementation | Verification |
 | :--- | :--- | :--- |
-| Schema, HNSW (`m=16, ef=128`) & GIN `tsvector` | [`01-schema-and-indexes.sql`](sql/01-schema-and-indexes.sql) | `Schema_CreatesPgvectorExtension_HnswAndGinIndexes` |
+| Schema, HNSW (`m=16, ef=128`) & GIN `tsvector` | [`01-schema-and-indexes.sql`](sql/init/01-schema-and-indexes.sql) | `Schema_CreatesPgvectorExtension_HnswAndGinIndexes` |
 | Linear Min-Max Failure vs RRF (`k=60`) | [`FusionAlgorithms.cs`](src/CodeToClarity.EnterpriseRAG/Domain/FusionAlgorithms.cs) | `ReciprocalRankFusion_MatchesWalkthroughMathematics` |
 | Single-Query CTE (`FULL OUTER JOIN` + `websearch_to_tsquery`) | [`02-hybrid-rrf-query.sql`](sql/02-hybrid-rrf-query.sql) & [`CodeToClarityHybridSearchService.cs`](src/CodeToClarity.EnterpriseRAG/Infrastructure/CodeToClarityHybridSearchService.cs) | Integration tests + `--explain` |
 | ASP.NET Core 9 DI (`UseVector()`) & Minimal API | [`Program.cs`](src/CodeToClarity.EnterpriseRAG.Api/Program.cs) | Builds cleanly (`net9.0`) |
