@@ -129,7 +129,7 @@ public sealed class HybridSearchIntegrationTests : IAsyncLifetime
     [Fact]
     public async Task HybridSearch_RetrievesConceptualSynonym_AndPromotesDualMatches()
     {
-        const string synonymQuery = "prevent pool exhaustion";
+        const string synonymQuery = "pool exhaustion";
         IReadOnlyList<DocumentChunkResult> conceptual = await _searchService.SearchAsync(
             new HybridSearchQuery(synonymQuery, DeterministicConceptEmbedder.Embed(synonymQuery), 50, 5));
 
